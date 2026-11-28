@@ -711,8 +711,12 @@ def bib_authors(authors):
 
 def bib_detail(detail):
     """'33(2), 247-261.e3' -> volume, number, pages; '290, 138751' -> volume and
-    an article number, which publishers export as pages; '1-12' -> pages."""
+    an article number, which publishers export as pages; '1-12' -> pages;
+    'Volume 14' -> a volume alone, for a journal that numbers no issues."""
     out = {}
+    v = re.match(r'^Volume (\d+)$', detail)
+    if v:
+        return {'volume': v.group(1)}
     m = re.match(r'^(\d+)\((\w+)\),\s*(.+)$', detail) or re.match(r'^(\d+)(),\s*(.+)$', detail)
     if m:
         out['volume'] = m.group(1)
