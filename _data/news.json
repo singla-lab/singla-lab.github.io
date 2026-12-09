@@ -2,6 +2,13 @@
   "items": [
     {
       "date": "2026",
+      "sort": "2026-06-02",
+      "title": "Three papers accepted in BBA – Proteins and Proteomics, IEEE Access and Journal of Structural Biology",
+      "body": "Characterization of a bifunctional pyrophosphate-fructose-6-phosphate 1-phosphotransferase from the citrus greening bacterium accepted in <em>BBA – Proteins and Proteomics</em>, YOLO-LAN for colonoscopy polyp detection published in <em>IEEE Access</em>, and the thermostable EstS1 esterase for BHET degradation published in the <em>Journal of Structural Biology</em>. A book chapter on nanobody engineering also appears in <em>Computational and Experimental Approaches in Protein Engineering and Design</em> (Academic Press).",
+      "tag": "Research"
+    },
+    {
+      "date": "2026",
       "sort": "2026-06-01",
       "title": "Two papers accepted in Structure and Journal of Structural Biology",
       "body": "Morphotype-resolved 3D morphometry of mitochondrial networks accepted in <em>Structure</em>, and robust mitochondria segmentation with soft X-ray tomography published in the <em>Journal of Structural Biology</em>.",
