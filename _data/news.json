@@ -1,6 +1,14 @@
 {
   "items": [
     {
+      "date": "4 December 2026",
+      "sort": "2026-12-04",
+      "title": "Special address at the Uttarakhand AI Summit, Dehradun",
+      "body": "Delivered a special address at the Uttarakhand AI Summit in Dehradun, conducted by the Information Technology Development Agency (ITDA), Government of Uttarakhand. The talk covered five areas where AI is already at work: health, power grids and data centres, logistics, languages, and data in tables.",
+      "tag": "Outreach",
+      "image": "news-uttarakhand-ai-summit"
+    },
+    {
       "date": "2026",
       "sort": "2026-06-03",
       "title": "Featured in Structure Voices 2026",
