@@ -786,7 +786,7 @@ def bibtex(p, key):
             month = re.match(r'^\d{4}-(\d{2})$', detail)
             if month:
                 f.append(('month', _MONTHS[int(month.group(1)) - 1]))
-        if venue.lower().startswith('submitted'):
+        if under_review(venue):
             f.append(('note', tex(venue)))
     else:   # poster
         kind = 'misc'
@@ -892,17 +892,22 @@ def pub_item(p, meta, full=True):
                      summary=summary, fig=fig)
 
 
+def under_review(venue):
+    """A venue that names work not yet accepted: "Submitted to ...", "Under review at ..."."""
+    return venue.lower().startswith(('submitted', 'under review'))
+
+
 def build_publications():
     d = load('publications')
     pubs = d['publications']
 
-    # A venue that says "Submitted to" with no submitted flag would count an
-    # unaccepted manuscript in the home-page total, quietly. Hold the two
-    # together, and label anything under review a preprint.
+    # A venue that says "Submitted to" or "Under review at" with no submitted
+    # flag would count an unaccepted manuscript in the home-page total,
+    # quietly. Hold the two together, and label anything under review a preprint.
     for q in pubs:
-        under_review = q['venue'].lower().startswith('submitted')
-        assert bool(q.get('submitted')) == under_review, q['title']
-        if under_review:
+        pending = under_review(q['venue'])
+        assert bool(q.get('submitted')) == pending, q['title']
+        if pending:
             assert q['type'] == 'preprint', q['title']
 
     chips = ['<button class="chip" data-group="type" data-value="all" aria-pressed="true">All</button>']
